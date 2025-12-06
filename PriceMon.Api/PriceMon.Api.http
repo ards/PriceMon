@@ -1,0 +1,17 @@
+@PriceMon.Api_HostAddress = http://localhost:5089
+
+GET {{PriceMon.Api_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+POST {{PriceMon.Api_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Test Product",
+  "description": "A product for testing",
+  "imageUrl": "http://example.com/image.png"
+}
+
+###

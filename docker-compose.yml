@@ -1,0 +1,42 @@
+version: '3.4'
+
+services:
+  pricemon-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: pricemon-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Your_password123
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlvolume:/var/opt/mssql
+
+  pricemon-api:
+    image: pricemon-api
+    container_name: pricemon-api
+    build:
+      context: .
+      dockerfile: PriceMon.Api/Dockerfile
+    ports:
+      - "5000:80"
+      - "5001:443"
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=pricemon-db;Database=PriceMonDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True;
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      - pricemon-db
+
+  pricemon-web:
+    image: pricemon-web
+    container_name: pricemon-web
+    build:
+      context: .
+      dockerfile: PriceMon.Web/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - pricemon-api
+
+volumes:
+  sqlvolume:
