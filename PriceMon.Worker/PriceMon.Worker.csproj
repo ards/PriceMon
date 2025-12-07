@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-PriceMon.Worker-6c869f4c-e04e-47bf-a979-c1a0d9545fe6</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PriceMon.Scraper\PriceMon.Scraper.csproj" />
+    <ProjectReference Include="..\PriceMon.Infrastructure\PriceMon.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
